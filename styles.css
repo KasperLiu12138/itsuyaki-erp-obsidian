@@ -1,0 +1,107 @@
+.itsuyaki-erp-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.itsuyaki-erp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.itsuyaki-erp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.itsuyaki-erp-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--interactive-accent) 24%, transparent);
+}
+
+.itsuyaki-erp-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.itsuyaki-erp-brand-copy strong {
+  color: var(--text-normal);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.itsuyaki-erp-brand-copy span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.itsuyaki-erp-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.itsuyaki-erp-actions button {
+  min-height: 30px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.itsuyaki-erp-icon-button {
+  width: 32px;
+  padding: 0;
+  font-size: 18px !important;
+  color: var(--text-muted);
+}
+
+.itsuyaki-erp-open-button {
+  padding: 0 10px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.itsuyaki-erp-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--background-secondary);
+}
+
+.itsuyaki-erp-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f8f7fb;
+}
+
+@media (max-width: 480px) {
+  .itsuyaki-erp-toolbar { padding: 9px 10px; }
+  .itsuyaki-erp-brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .itsuyaki-erp-brand-copy span { display: none; }
+}
