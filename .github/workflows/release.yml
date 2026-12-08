@@ -1,0 +1,35 @@
+name: Publish Obsidian release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic version matching manifest.json
+        required: true
+        default: "1.0.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate and package plugin
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("manifest.json","utf8"));const v=JSON.parse(fs.readFileSync("versions.json","utf8"));if(m.version!==process.env.VERSION)throw new Error("Version does not match manifest.json");if(v[m.version]!==m.minAppVersion)throw new Error("versions.json is inconsistent");if(m.id.includes("obsidian"))throw new Error("Plugin id cannot contain obsidian");'
+          zip -j itsuyaki-erp.zip main.js manifest.json styles.css versions.json README.md LICENSE
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "v$VERSION" main.js manifest.json styles.css itsuyaki-erp.zip \
+            --target "$GITHUB_SHA" \
+            --title "ITSUYAKI ERP $VERSION" \
+            --notes "Initial release. Requires an ERP account and an internet connection. No credentials are stored by the plugin."
