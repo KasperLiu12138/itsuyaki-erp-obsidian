@@ -1,0 +1,10 @@
+{
+  "id": "itsuyaki-erp",
+  "name": "ITSUYAKI ERP",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "在 Obsidian 侧边栏访问 ITSUYAKI ERP。",
+  "author": "Kasper Liu",
+  "authorUrl": "https://github.com/KasperLiu12138",
+  "isDesktopOnly": false
+}
