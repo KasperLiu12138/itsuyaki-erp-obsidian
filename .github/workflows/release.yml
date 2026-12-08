@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          gh release create "v$VERSION" main.js manifest.json styles.css itsuyaki-erp.zip \
+          gh release create "$VERSION" main.js manifest.json styles.css itsuyaki-erp.zip \
             --target "$GITHUB_SHA" \
             --title "ITSUYAKI ERP $VERSION" \
             --notes "Initial release. Requires an ERP account and an internet connection. No credentials are stored by the plugin."
