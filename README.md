@@ -37,7 +37,7 @@
 
 ## 开发
 
-插件使用 Obsidian 原生插件 API，以 JavaScript 运行；发布包不需要构建步骤。每次发布更新 `manifest.json`、`versions.json` 和 GitHub Release 附件。
+插件使用 Obsidian 原生插件 API，以 JavaScript 运行。仓库中的 GitHub Actions 工作流会校验版本、生成安装 ZIP，并把 Obsidian 所需文件上传到 GitHub Release。
 
 ## License
 
