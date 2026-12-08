@@ -1,0 +1,40 @@
+# ITSUYAKI ERP for Obsidian
+
+在 Obsidian 侧边栏打开 ITSUYAKI ERP 工作台。插件通过 HTTPS 加载现有 ERP，不复制业务数据、不保存 ERP 密码或访问令牌。
+
+## 功能
+
+- 通过侧边栏图标或命令面板打开 ERP。
+- 在面板内查看仓库和门店工作台。
+- 一键刷新，或在系统浏览器中打开完整页面。
+- 在插件设置中更换 ERP HTTPS 地址。
+
+## 安装
+
+### 手动安装
+
+1. 从 GitHub Releases 下载 `itsuyaki-erp.zip`。
+2. 解压到库的 `.obsidian/plugins/itsuyaki-erp/` 目录。
+3. 确认该目录直接包含 `main.js`、`manifest.json` 和 `styles.css`。
+4. 在 Obsidian「设置 → 第三方插件」中启用 ITSUYAKI ERP。
+5. 点击左侧功能区的 ERP 图标，或在命令面板运行「打开 ERP 工作台」。
+
+### 社区插件目录
+
+社区目录审核通过后，可在「设置 → 第三方插件 → 浏览」中搜索 ITSUYAKI ERP。
+
+## 登录
+
+登录由 ERP 页面处理。若 Obsidian 内嵌页面受到浏览器 Cookie 或组织策略限制，可点「在浏览器打开」并在系统浏览器登录。插件不要求把密码或令牌粘贴到设置中。
+
+## 隐私
+
+插件只保存配置的 ERP HTTPS 地址。业务数据和身份验证仍由 ERP 服务端处理。本插件不连接 Obsidian 笔记，也不读取库中的文件。
+
+## 开发
+
+插件使用 Obsidian 原生插件 API，以 JavaScript 运行；发布包不需要构建步骤。每次发布更新 `manifest.json`、`versions.json` 和 GitHub Release 附件。
+
+## License
+
+MIT
